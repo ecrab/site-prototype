@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=Inclusive+Sans&family=Nunito+Sans:wght@400;700&display=swap');
+
+:root {
+  /* Fonts */
+  --font-body: 'Nunito Sans', sans-serif;
+  --font-heading: 'Inclusive Sans', sans-serif;
+
+  /* Dark theme colors */
+  --primary: #3c3a36;
+  --secondary: #5f5b57;
+  --accent: #4c7dd9;
+  --text: #f6f4f2;
+  --text-secondary: #c2beb7;
+  --background: #2a2b27;
+  --muted: #7b786f;
+  --border: #4b4944;
+  --success: #678d58;
+  --error: #c15b4a;
+  --warning: #d1a15f;
+  --tag-background: #5f5b57;
+  --tag-border: #65625b;
+}
+
+[data-theme='light'] {
+  --primary: #e7ded6;
+  --secondary: #e0dbd2;
+  --accent: #4c7dd9;
+  --text: #2c2b28;
+  --text-secondary: #5c5a56;
+  --background: #efe9e2;
+  --muted: #b4afa5;
+  --border: #c6c0b6;
+  --tag-background: #dae6f8;
+  --tag-border: #ccccca;
+}
+
+/* Base reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+pre {
+  background-color: #1e1e1e;
+  color: #e0e0e0; /* Light text for dark background */
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+}
+
+code {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.95rem;
+}
+
+[data-theme='light'] pre {
+  background-color: #f6f5f2 !important;
+  color: #2c2b28 !important; /* Dark text for light background */
+}
+
+/* Base styles */
+body {
+  font-family: var(--font-body);
+  background-color: var(--background);
+  color: var(--text);
+  line-height: 1.7;
+  animation: subtleReveal 0.5s ease-in;
+}
+
+.jhach {
+  font-weight: 700;
+  font-family: var(--font-body); /* Nunito Sans */
+  color: #365cc4;
+}
+
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.section {
+  padding: 5rem 0;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 60%;
+  height: 4px;
+  background-color: var(--accent);
+}
+
+/* Cards */
+.card {
+  background-color: var(--primary);
+  border-radius: 0.5rem;
+  padding: 2rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px) rotate(-0.1deg);
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.15);
+}
+
+/* Buttons */
+.btn,
+.btn-outline {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all 0.3s ease, transform 0.05s ease;
+  transform: scale(1);
+}
+
+.btn {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  outline: none;
+}
+
+.btn:hover {
+  background-color: #4c7dd9;
+}
+
+.btn:active,
+.btn-outline:active {
+  transform: scale(0.97);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+}
+
+.btn-outline:hover {
+  background-color: var(--accent);
+  color: white;
+}
+
+/* Layout helpers */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tag {
+  display: inline-block;
+  background-color: rgba(217, 152, 76, 0.1);
+  color: var(--accent);
+  border-radius: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid rgba(217, 152, 76, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+}
+
+/* Animations */
+@keyframes subtleReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
